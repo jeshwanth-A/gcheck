@@ -5,7 +5,7 @@ async function judge(env, prompt, input, schema) {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: "Bearer " + env.GROQ_API_KEY},
     body: JSON.stringify({
-      model: env.GROQ_MODEL || "openai/gpt-oss-120b", temperature: 0, reasoning_effort: "low", max_completion_tokens: 3200,
+      model: env.GROQ_MODEL || "qwen/qwen3.8-27b", temperature: 0, reasoning_effort: "none", max_completion_tokens: 3200,
       messages: [{role: "system", content: prompt}, {role: "user", content: JSON.stringify(input)}],
       response_format: {type: "json_schema", json_schema: {name: "report", strict: true, schema}}
     }),

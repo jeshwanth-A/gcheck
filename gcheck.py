@@ -72,16 +72,34 @@ def model():
     load_dotenv(Path(__file__).with_name(".env"))
     if not os.getenv("GROQ_API_KEY"):
         raise ValueError("Set GROQ_API_KEY in .env or the environment.")
-    return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-                   temperature=0, reasoning_effort="low", timeout=40, max_retries=4)
+    return ChatGroq(model=os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
+                   temperature=0, reasoning_effort="none", timeout=40, max_retries=4)
+
+
+def strict_schema(schema):
+    if isinstance(schema, dict):
+        if schema.get("type") == "object":
+            schema["additionalProperties"] = False
+        for value in schema.values():
+            strict_schema(value)
+    return schema
+
+
+def judge(schema, prompt, data):
+    # Pass Groq's strict schema directly because the LangChain helper filters model IDs.
+    response_format = {"type": "json_schema", "json_schema": {
+        "name": schema.__name__, "strict": True, "schema": strict_schema(schema.model_json_schema())
+    }}
+    response = model().bind(response_format=response_format).invoke([
+        ("system", prompt), ("human", json.dumps(data, ensure_ascii=False))
+    ])
+    return schema.model_validate_json(response.content)
 
 
 def check(reference: str, answer: str) -> Report:
     if not reference.strip() or not answer.strip():
         raise ValueError("Provide both a reference and an answer.")
-    judge = model().with_structured_output(Report, method="json_schema", strict=True)
-    data = json.dumps({"reference": reference, "answer": answer}, ensure_ascii=False)
-    report = judge.invoke([("system", INSTRUCTIONS), ("human", data)])
+    report = judge(Report, INSTRUCTIONS, {"reference": reference, "answer": answer})
     validate_evidence(report, [reference])
     return report
 
@@ -105,9 +123,7 @@ def compare(reference, answer):
     if full.claims:
         selected = retrieve(reference, answer)
         claims = [{"id": i, "claim": c.claim} for i, c in enumerate(full.claims)]
-        data = json.dumps({"passages": selected, "claims": claims})
-        judge = model().with_structured_output(Judgments, method="json_schema", strict=True)
-        result = judge.invoke([("system", RAG_INSTRUCTIONS), ("human", data)])
+        result = judge(Judgments, RAG_INSTRUCTIONS, {"passages": selected, "claims": claims})
         ordered = sorted(result.judgments, key=lambda row: row.id)
         if [row.id for row in ordered] != list(range(len(claims))):
             raise ValueError("Retrieved-context judgments did not match the claim list.")

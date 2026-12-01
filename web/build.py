@@ -6,17 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from gcheck import INSTRUCTIONS, RAG_INSTRUCTIONS, Judgments, Report
+from gcheck import INSTRUCTIONS, RAG_INSTRUCTIONS, Judgments, Report, strict_schema
 from retrieval import MODEL, REVISION, passages, embed
-
-
-def strict_schema(schema):
-    if isinstance(schema, dict):
-        if schema.get("type") == "object":
-            schema["additionalProperties"] = False
-        for value in schema.values():
-            strict_schema(value)
-    return schema
 
 
 def build():

@@ -42,7 +42,9 @@ function metric(label, report) {
   const box = el("div",undefined,"measure"), row = el("div");
   row.append(el("span",label), el("strong",pct(report.score_percent)));
   const bar = el("progress"); bar.max = 100; bar.value = report.score_percent || 0; bar.setAttribute("aria-label",label);
-  box.append(row,bar); return box;
+  const count = report.claims.filter(c => c.verdict === "supported").length;
+  box.append(row,bar,el("p",count + " of " + report.claims.length + " claims supported","note"));
+  return box;
 }
 function render(data) {
   const results = $("results"), claims = $("claims");
@@ -52,7 +54,11 @@ function render(data) {
   claims.replaceChildren();
   data.full.claims.forEach((claim,i) => {
     const card = el("article",undefined,"claim");
-    card.append(el("h3",claim.claim));
+    const verdicts = [claim, ...(data.rag ? [data.rag.claims[i]] : [])];
+    const supported = verdicts.filter(c => c.verdict === "supported").length;
+    const heading = el("div",undefined,"claim-heading");
+    heading.append(el("h3",claim.claim), el("strong",pct(100 * supported / verdicts.length),"claim-score"));
+    card.append(heading);
     for (const [label, row] of [["Full policy",claim],["RAG",data.rag?.claims[i]]]) {
       if (!row) continue;
       card.append(el("p",label + " · " + row.verdict));

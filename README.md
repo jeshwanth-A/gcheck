@@ -6,8 +6,8 @@ Paste a support answer or choose one of three examples. gcheck breaks it into fa
 
 ## How scoring works
 
-1. Groq reads the full policy, extracts the claims and checks each one. The full-policy score is the percentage of claims it marks supported.
-2. With **Include RAG** enabled, MiniLM ranks handbook paragraphs by similarity to the answer. Groq checks the same claims again using only the three closest paragraphs. The report shows the retrieved passages and both sets of verdicts.
+1. Groq runs Qwen 3.8 27B with reasoning disabled. The model reads the full policy, extracts the claims and checks each one. The full-policy score is the percentage of claims it marks supported.
+2. With **Include RAG** enabled, MiniLM ranks handbook paragraphs by similarity to the answer. Groq checks the same claims again using only the three closest paragraphs. The report shows the retrieved passages, supported-claim counts and both sets of verdicts. Each claim also shows the percentage of enabled checks that supported it.
 3. The final percentage is the mean of the two scores. Turn off **Include RAG** to use only the full-policy score. A score of 25% or less is **bad**, above 25% and below 75% is **average**, and 75% or higher is **good**. An answer with no factual claims has no grade.
 
 A relevant passage can fall outside the top three. This can lower the combined grade even when the full policy supports the claim. With more time, I would compare answer-level retrieval with retrieving passages separately for each claim.
