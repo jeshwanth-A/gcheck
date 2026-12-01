@@ -73,7 +73,7 @@ def model():
     if not os.getenv("GROQ_API_KEY"):
         raise ValueError("Set GROQ_API_KEY in .env or the environment.")
     return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-                   temperature=0, timeout=30, max_retries=1)
+                   temperature=0, reasoning_effort="low", timeout=40, max_retries=4)
 
 
 def check(reference: str, answer: str) -> Report:

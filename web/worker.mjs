@@ -1,16 +1,26 @@
 const json = (data, status = 200) => Response.json(data, {status});
 
 async function judge(env, prompt, input, schema) {
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+  const options = {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: "Bearer " + env.GROQ_API_KEY},
     body: JSON.stringify({
-      model: env.GROQ_MODEL || "openai/gpt-oss-120b", temperature: 0, max_completion_tokens: 6000,
+      model: env.GROQ_MODEL || "openai/gpt-oss-120b", temperature: 0, reasoning_effort: "low", max_completion_tokens: 3200,
       messages: [{role: "system", content: prompt}, {role: "user", content: JSON.stringify(input)}],
       response_format: {type: "json_schema", json_schema: {name: "report", strict: true, schema}}
     }),
-    signal: AbortSignal.timeout(45000)
+  };
+  const send = () => fetch("https://api.groq.com/openai/v1/chat/completions", {
+    ...options, signal: AbortSignal.timeout(45000)
   });
+  let response = await send();
+  if (response.status === 429) {
+    const delay = Number(response.headers.get("retry-after") || 5);
+    if (Number.isFinite(delay) && delay >= 0 && delay <= 45) {
+      await new Promise(resolve => setTimeout(resolve, (delay + 1) * 1000));
+      response = await send();
+    }
+  }
   if (!response.ok) throw new Error(response.status === 429 ? "Groq is busy. Try again shortly." : "Groq could not complete the check.");
   return JSON.parse((await response.json()).choices[0].message.content);
 }
