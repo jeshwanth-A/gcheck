@@ -27,7 +27,11 @@ async function judge(env, prompt, input, schema) {
 
 function summary(claims, sources) {
   for (const c of claims) {
-    const valid = c.verdict === "supported" ? c.evidence.trim() && sources.some(p => p.includes(c.evidence)) : c.evidence === "";
+    if (c.verdict === "unsupported") {
+      c.evidence = "";
+      continue;
+    }
+    const valid = c.evidence.trim() && sources.some(p => p.includes(c.evidence));
     if (!valid) throw new Error("A policy quote could not be verified. Please try again.");
   }
   const supported = claims.filter(c => c.verdict === "supported").length;

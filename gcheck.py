@@ -110,8 +110,9 @@ def validate_evidence(report, sources):
             not item.evidence.strip() or not any(item.evidence in source for source in sources)
         ):
             raise ValueError("Model returned a policy quote that could not be verified.")
-        if item.verdict == "unsupported" and item.evidence:
-            raise ValueError("Model returned unexpected evidence for an unsupported claim.")
+        if item.verdict == "unsupported":
+            # Qwen sometimes quotes a contradiction. Only support quotes belong in this field.
+            item.evidence = ""
 
 
 def compare(reference, answer):
