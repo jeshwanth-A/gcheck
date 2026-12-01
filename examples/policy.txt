@@ -1,0 +1,50 @@
+Lantern Street Studio
+Equipment lending policy and front desk handbook
+
+This handbook covers loans from the Lantern Street Studio equipment room. Members use the room to borrow equipment for projects outside the building. The editing booths inside the studio have a separate booking calendar. A booth reservation gives the member time in the booth. Any equipment the member wants to take away needs its own loan record.
+
+Membership
+
+Only current members may borrow equipment. A member who renews an expired membership can borrow again once the renewal appears in the desk register. Guests may help a member use equipment in the studio. The member whose name appears on the loan record remains responsible for returning the equipment.
+
+A member may hold two open equipment loans at a time. A kit counts as one loan even when it contains several pieces. The item list inside the case identifies the pieces that belong to that kit. The room uses this list both at checkout and when staff check the kit back in.
+
+Reservations
+
+Reservations open seven days before pickup. Members choose a pickup slot from the equipment calendar. A request becomes a reservation when the desk sends a confirmation email. An entry on the waiting list does not reserve an item. If a slot becomes available, staff email the first person on the waiting list and ask whether they still want it.
+
+Members may cancel a reservation through the link in the confirmation email. A cancellation releases the equipment for another member. Moving a booking to another date requires a new reservation. Members who need a particular accessory should reserve it separately unless it already appears on the kit’s item list.
+
+Pickup
+
+All equipment is collected at the front desk. The studio does not deliver equipment. Only the member named on the reservation may collect it. Staff check the member’s photo ID against the reservation before opening the loan. The confirmation email helps staff locate a booking but does not replace the ID check.
+
+Staff hold reserved equipment for thirty minutes after the pickup slot begins. After that, staff may release it to a waiting member. Before leaving, the borrower and a staff member inspect the item together and record any existing damage. The borrower receives a copy of the checkout record by email.
+
+Loan periods
+
+The tripod loan period is two days. The audio recorder loan period is five days. The lighting kit loan period is three days. These periods begin at checkout. The checkout record shows the return deadline for that particular loan. Picking up an item late does not entitle the borrower to a later deadline than the one recorded at checkout.
+
+The room lends accessories with the parent kit until that kit is due. A spare cable issued on its own has the deadline printed on its own checkout record. Members planning a longer project should check the deadlines for each item separately before leaving the building.
+
+Extensions
+
+Members may request one extension per loan. They must request it before the recorded return deadline. Staff can approve an extension only when another member has not reserved the item for the requested dates. Submitting a request leaves the existing deadline in place until staff email approval with a revised deadline.
+
+An extension applies only to the loan identified in the approval email. A member borrowing a tripod and an audio recorder needs a separate approval for each loan. The desk cannot extend an overdue loan. Once an item is overdue, the borrower should arrange its return with the desk.
+
+Returns and inspection
+
+Borrowers must hand returns to a staff member at the front desk. The studio has no after-hours drop box. Leaving an item outside the building leaves the loan open. At the desk, staff compare the returned contents with the item list and give the borrower a receipt showing which pieces they received.
+
+If an accessory is missing, staff record its name on the receipt. The borrower can bring the accessory back separately and ask staff to update the record. A member who disputes the list may ask the desk to compare it with the checkout record from the start of the loan.
+
+Faults and overdue items
+
+Borrowers should stop using faulty equipment and contact the desk with the item number from the checkout record. Staff record the fault before discussing a replacement. A replacement depends on an equivalent item being available. Reporting a fault does not automatically reserve another unit.
+
+An overdue loan blocks new checkouts until the overdue equipment is returned. Staff can still help the borrower arrange a return while the block is active. If the borrower believes a returned item is still showing as overdue, the desk will use the return receipt to check which loan needs correcting.
+
+Files on loan equipment
+
+Borrowers must copy their recordings before returning an audio recorder. Staff erase the memory card during the return inspection. The studio keeps no backup of returned recordings. Members who need more time to copy files must arrange it before handing the recorder back to staff.

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142c25"><title>gcheck · Answer review</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">✓</span>gcheck</a><a class="source" href="https://github.com/jeshwanth-A/gcheck">GitHub</a></div></header>
+<main><h1>Answer review</h1><p class="intro">Check a support answer against the studio’s lending policy.</p>
+<details class="handbook"><summary><span class="book" aria-hidden="true">▤</span><span><small>REFERENCE DOCUMENT</small><strong>Lantern Street Studio handbook</strong></span><span class="toggle" aria-hidden="true"></span></summary><div id="policy"></div></details>
+<div class="grid"><section class="panel"><h2>Your answer</h2><form id="form"><fieldset id="controls" disabled>
+<label for="answer">Write an answer or load an example.</label>
+<div class="samples" aria-label="Example answers"><button type="button" data-i="0">Bad example</button><button type="button" data-i="1">Average example</button><button type="button" data-i="2">Good example</button></div>
+<textarea id="answer" maxlength="2500" required placeholder="Paste the support answer here…"></textarea>
+<div class="option"><input type="checkbox" id="rag" checked><div><label for="rag">Include RAG</label><p>Average the full-policy score with a check against the three closest passages.</p></div></div>
+<button class="run" type="submit">Check answer</button></fieldset></form><p role="status" id="status"></p></section>
+<section class="panel score"><h2>Grounding score</h2><div id="results"><div class="empty"><span class="score-symbol" aria-hidden="true">%</span><strong>Ready to check</strong><p>Your score and supporting evidence will appear here.</p></div></div></section></div>
+<section id="evidence" hidden><h2>Claim review</h2><div id="claims"></div><details id="retrieved"><summary>Retrieved passages</summary><div id="passages"></div></details></section></main>
+<script type="module" src="/app.js"></script></body></html>
